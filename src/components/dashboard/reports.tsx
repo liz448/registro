@@ -719,19 +719,21 @@ export function DashboardReports({
       ])
       const doc = new jsPDF("landscape")
 
-      // Encabezado Corporativo UCSUR
-      doc.setFillColor(11, 27, 61) // #0B1B3D
+      // Encabezado Institucional I.E.P. El Buen Maestro
+      doc.setFillColor(5, 11, 6) // #050B06
       doc.rect(0, 0, 297, 28, "F")
+      doc.setFillColor(255, 215, 0) // #FFD700
+      doc.rect(0, 27, 297, 1.5, "F")
 
       doc.setFont("helvetica", "bold")
       doc.setFontSize(16)
       doc.setTextColor(255, 255, 255)
-      doc.text("UNIVERSIDAD CIENTÍFICA DEL SUR", 14, 13)
+      doc.text("I.E.P. EL BUEN MAESTRO", 14, 13)
 
       doc.setFont("helvetica", "normal")
       doc.setFontSize(10)
-      doc.setTextColor(147, 197, 253) // blue-300
-      doc.text("Centro de Simulación Clínica | Reporte Ejecutivo de Control de Asistencia y Puntualidad", 14, 21)
+      doc.setTextColor(255, 215, 0) // #FFD700
+      doc.text("Sistema Institucional de Gestión Educativa | Reporte Oficial de Control de Asistencia", 14, 21)
 
       // Recuadro Resumen de Métricas de Control
       doc.setFillColor(248, 250, 252) // slate-50

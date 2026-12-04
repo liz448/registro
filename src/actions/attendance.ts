@@ -1012,7 +1012,7 @@ export async function registerAttendanceAction(data: RegisterAttendanceData) {
 
     const tentativeCampusName = (data.campusId && data.campusId.trim() !== '')
       ? data.campusId.trim()
-      : (scheduledShift?.campus?.name || user.campus?.name || "Campus Villa")
+      : (scheduledShift?.campus?.name || user.campus?.name || "Sede Principal")
 
     if (!data.isOfflineSync) {
       const hybridCheck = validateHybridLocation(
@@ -1026,7 +1026,7 @@ export async function registerAttendanceAction(data: RegisterAttendanceData) {
           success: false,
           message:
             hybridCheck.error ||
-            "Debe encontrarse dentro del perímetro de la universidad para registrar su asistencia desde este dispositivo.",
+            "Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la I.E.P. El Buen Maestro.",
         }
       }
       resolvedCampusName = hybridCheck.detectedCampusName || tentativeCampusName
@@ -1040,7 +1040,7 @@ export async function registerAttendanceAction(data: RegisterAttendanceData) {
       } else if (user.campus?.name) {
         resolvedCampusName = user.campus.name
       } else {
-        resolvedCampusName = "Campus Villa"
+        resolvedCampusName = "Sede Principal"
       }
     }
 

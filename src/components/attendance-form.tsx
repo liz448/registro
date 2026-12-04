@@ -80,15 +80,15 @@ const ROLE_UI_META: Record<
 > = {
   [Role.ADMINISTRATIVO]: {
     label: "Administrativo",
-    badgeClass: "bg-indigo-600 text-white",
-    borderClass: "border-indigo-200",
-    accentBg: "from-indigo-50/90 to-blue-50/70",
+    badgeClass: "bg-[#071A0B] text-[#FFD700] border border-[#D4AF37]",
+    borderClass: "border-[#D4AF37]/70",
+    accentBg: "from-[#F4F4F2] to-[#FFFFFF]",
   },
   [Role.DOCENTE]: {
     label: "Docente",
-    badgeClass: "bg-[#1967D2] text-white",
-    borderClass: "border-blue-200",
-    accentBg: "from-blue-50/90 to-slate-50/80",
+    badgeClass: "bg-[#050B06] text-[#FFD700] border border-[#FFD700]",
+    borderClass: "border-[#D4AF37]",
+    accentBg: "from-[#FFD700]/10 to-[#FFFFFF]",
   },
 }
 
@@ -186,7 +186,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
   const [kioskOneTimeCode, setKioskOneTimeCode] = useState("")
   const [kioskAdminUser, setKioskAdminUser] = useState("")
   const [kioskAdminPass, setKioskAdminPass] = useState("")
-  const [kioskCampusSelect, setKioskCampusSelect] = useState("Campus Villa")
+  const [kioskCampusSelect, setKioskCampusSelect] = useState("Sede Principal")
   const [isAuthorizingKiosk, setIsAuthorizingKiosk] = useState(false)
 
   // DNI vinculado exclusivamente al celular/equipo personal (Bloqueo Anti-Suplantación)
@@ -436,7 +436,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
             userId: validatedUser.id,
             userName: validatedUser.name,
             role: validatedUser.role,
-            campusName: validatedUser.campusName || "Campus Villa",
+            campusName: validatedUser.campusName || "Sede Principal",
           })
         }
         toast.success("Avisos del sistema activados. Recibirá notificaciones en su pantalla incluso con la app cerrada.")
@@ -459,7 +459,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
         userId: validatedUser.id,
         userName: validatedUser.name,
         role: validatedUser.role,
-        campusName: validatedUser.campusName || "Campus Villa",
+        campusName: validatedUser.campusName || "Sede Principal",
       })
       await scheduleClosedAppTestNotification({
         dni: watchDni,
@@ -1040,7 +1040,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
           (effectiveActiveModule as ResolvedModuleStatus | null)?.campusName ||
           (dailyProgram?.found ? dailyProgram.campusName : null) ||
           validatedUser.campusName ||
-          "Campus Villa",
+          "Sede Principal",
       })
     }
 
@@ -1098,14 +1098,14 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
 
     // En Modo Híbrido:
     // - Si es PC Kiosco Autorizada -> NO pide GPS (0ms)
-    // - Si es Celular / Dispositivo Personal -> Exige y valida GPS dentro del campus universitario
+    // - Si es Celular / Dispositivo Personal -> Exige y valida GPS dentro de la sede institucional
     if (!isKioskAuthorized && !isOffline && !isContingencyMode) {
       try {
         location = await getLocation()
       } catch (e: any) {
-        toast.error(
+        toast(
           e.message ||
-            "Para marcar desde su celular debe activar su ubicación GPS y encontrarse dentro de la universidad.",
+            "Para registrar su asistencia desde su celular debe activar su ubicación GPS dentro de la sede institucional de la I.E.P. El Buen Maestro.",
           { duration: 6000 }
         )
         setIsSubmitting(null)
@@ -1115,9 +1115,10 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
       const hybridResult = validateHybridLocation(location, geoCampuses, resolvedCampus, false)
       if (!hybridResult.allowed) {
         setGpsStatus("outside")
-        toast.error(
-          hybridResult.error || "Ubicación fuera del perímetro de la universidad. Solo puede marcar estando en el campus.",
-          { duration: 8000 }
+        toast(
+          hybridResult.error ||
+            "Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la I.E.P. El Buen Maestro.",
+          { duration: 7000 }
         )
         setIsSubmitting(null)
         return
@@ -1127,7 +1128,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
       detectedCampusName = hybridResult.detectedCampusName || undefined
     }
 
-    const targetCampusName = detectedCampusName || resolvedCampus || "Campus Villa"
+    const targetCampusName = detectedCampusName || resolvedCampus || "Sede Principal"
 
     if (isOffline || isContingencyMode) {
       const newRecord = {
@@ -1242,51 +1243,51 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
   const roleMeta = validatedUser ? ROLE_UI_META[validatedUser.role] || ROLE_UI_META[Role.DOCENTE] : null
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl md:rounded-[2rem] p-4 sm:p-6 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.55)] w-full relative overflow-hidden transition-all duration-500">
-      <div className="absolute top-0 left-0 w-full h-2 sm:h-2.5 bg-gradient-to-r from-blue-400 to-[#1967D2]"></div>
+    <div className="bg-[#FFFFFF] rounded-2xl sm:rounded-3xl border-2 border-[#D4AF37] p-4 sm:p-6 md:p-9 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.65)] w-full relative overflow-hidden transition-all duration-500">
+      <div className="absolute top-0 left-0 w-full h-1.5 sm:h-2 bg-gradient-to-r from-[#FFD700] via-[#D4AF37] to-[#E87525]"></div>
 
       {/* Barra Superior: Estado de Red + Modo Híbrido (Estación Fija vs Celular GPS) */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-4 sm:mb-6 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] sm:text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-4 sm:mb-5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-[#F4F4F2] border border-[#D4AF37]/45 text-[11px] sm:text-xs">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {isOffline ? (
-            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
-              <WifiOff size={13} /> Sin Conexión
+            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-[#FFFFFF] bg-[#050B06] px-2.5 py-1 rounded-full border border-[#E87525]">
+              <WifiOff size={13} className="text-[#E87525]" /> Sin Conexión
             </span>
           ) : isContingencyMode ? (
-            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-              <ShieldCheck size={13} className="text-amber-600" /> Contingencia Local
+            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-[#050B06] bg-[#FFD700]/20 px-2.5 py-1 rounded-full border border-[#D4AF37]">
+              <ShieldCheck size={13} className="text-[#050B06]" /> Contingencia Local
             </span>
           ) : (
-            <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              <Wifi size={13} className="text-emerald-600" /> En Línea
+            <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-[#071A0B] bg-[#071A0B]/10 px-2.5 py-1 rounded-full border border-[#071A0B]/20">
+              <Wifi size={13} className="text-[#071A0B]" /> En Línea
             </span>
           )}
 
           {/* Indicador del Modo Híbrido actual */}
           {kioskConfig ? (
-            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-              <MonitorCheck size={13} className="text-indigo-600" /> Estación Oficial: {kioskConfig.campusName}
+            <span className="flex items-center gap-1 sm:gap-1.5 font-black text-[#FFD700] bg-[#050B06] px-2.5 py-1 rounded-full border border-[#D4AF37]">
+              <MonitorCheck size={13} className="text-[#FFD700]" /> Estación Oficial: {kioskConfig.campusName}
             </span>
           ) : (
             <>
               {gpsStatus === "inside" && (
-                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                  <Navigation size={12} className="text-emerald-600" /> En {gpsCampusDetected || "Campus"}
+                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-[#050B06] bg-[#FFD700]/20 px-2.5 py-1 rounded-full border border-[#D4AF37]">
+                  <Navigation size={12} className="text-[#071A0B]" /> Ubicación verificada. Ya puede registrar su asistencia
                 </span>
               )}
               {gpsStatus === "locating" && (
-                <span className="flex items-center gap-1 sm:gap-1.5 font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-                  <Loader2 size={12} className="animate-spin text-[#1967D2]" /> Verificando ubicación...
+                <span className="flex items-center gap-1 sm:gap-1.5 font-semibold text-[#050B06] bg-[#FFFFFF] px-2.5 py-1 rounded-full border border-[#D4AF37]/60">
+                  <Loader2 size={12} className="animate-spin text-[#D4AF37]" /> Verificando ubicación institucional...
                 </span>
               )}
               {gpsStatus === "outside" && (
-                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                  <MapPin size={12} className="text-amber-600" /> Fuera del campus
+                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-[#FFFFFF] bg-[#050B06] px-2.5 py-1 rounded-full border border-[#D4AF37]">
+                  <MapPin size={12} className="text-[#FFD700]" /> Fuera de la sede institucional
                 </span>
               )}
               {gpsStatus === "denied" && (
-                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
-                  <MapPin size={12} className="text-rose-600" /> Active el GPS
+                <span className="flex items-center gap-1 sm:gap-1.5 font-bold text-[#FFFFFF] bg-[#050B06] px-2.5 py-1 rounded-full border border-[#D4AF37]">
+                  <MapPin size={12} className="text-[#E87525]" /> Active el GPS
                 </span>
               )}
             </>
@@ -1298,7 +1299,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
             <button
               type="button"
               onClick={syncOfflineRecords}
-              className="flex items-center gap-1 font-black text-[#1967D2] hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-full border border-blue-200 transition-colors cursor-pointer"
+              className="flex items-center gap-1 font-black text-[#050B06] bg-[#FFD700]/25 hover:bg-[#FFD700]/40 px-2.5 py-1 rounded-full border border-[#D4AF37] transition-colors cursor-pointer"
               title="Sincronizar registros guardados en la memoria del dispositivo con la base de datos"
             >
               <RefreshCw size={11} className="animate-spin" />
@@ -1310,12 +1311,22 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
             type="button"
             onClick={() => setShowKioskModal((prev) => !prev)}
             aria-label="Configuración administrativa"
-            className="p-1 rounded-full text-slate-300 opacity-25 hover:opacity-80 hover:text-slate-500 transition-opacity cursor-pointer"
+            className="p-1 rounded-full text-[#050B06]/30 hover:text-[#050B06] transition-colors cursor-pointer"
           >
-            <Lock size={10} />
+            <Lock size={11} />
           </button>
         </div>
       </div>
+
+      {/* Aviso discreto institucional cuando está fuera del perímetro de la sede */}
+      {!kioskConfig && gpsStatus === "outside" && (
+        <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-[#050B06] text-[#FFFFFF] border border-[#D4AF37] flex items-center gap-2.5 text-xs font-medium shadow-xs animate-fade-in-up">
+          <MapPin size={15} className="text-[#FFD700] shrink-0" />
+          <span>
+            Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la <strong className="text-[#FFD700]">I.E.P. El Buen Maestro</strong>.
+          </span>
+        </div>
+      )}
 
       {/* Panel desplegable de Autorización de Estación Fija (Solo Administradores Autorizados) */}
       {showKioskModal && (
@@ -1721,10 +1732,10 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
                                 key={c.id}
                                 type="button"
                                 onClick={() => setSelectedCourseName(c.name)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                                className={`px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                                   selectedCourseName === c.name
-                                    ? "bg-[#1967D2] text-white shadow-xs"
-                                    : "bg-white border border-slate-200 text-slate-700 hover:border-blue-300"
+                                    ? "bg-[#050B06] text-[#FFD700] border border-[#FFD700] shadow-xs"
+                                    : "bg-[#FFFFFF] border border-[#D4AF37]/60 text-[#050B06] hover:border-[#FFD700]"
                                 }`}
                               >
                                 <span>📚</span>
@@ -1764,7 +1775,7 @@ export default function AttendanceForm({ campuses: propCampuses }: AttendanceFor
                     type="button"
                     disabled={isButtonDisabled}
                     onClick={form.handleSubmit((d) => onSubmit(d, RecordType.ENTRADA))}
-                    className="h-14 sm:h-16 md:h-20 rounded-xl bg-[#1967D2] hover:bg-[#124b9c] text-white font-black text-base sm:text-lg md:text-xl shadow-[0_10px_20px_-5px_rgba(25,103,210,0.5)] hover:shadow-[0_15px_25px_-5px_rgba(25,103,210,0.7)] transition-all hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none cursor-pointer"
+                    className="h-14 sm:h-16 md:h-18 rounded-full bg-[#050B06] hover:bg-[#071A0B] text-[#FFFFFF] border-2 border-[#FFD700] font-black text-base sm:text-lg md:text-xl shadow-[0_12px_26px_-6px_rgba(5,11,6,0.55)] transition-all hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none cursor-pointer"
                   >
                     {isLoadingState ? (
                       <Loader2 size={22} className="animate-spin mr-2" />

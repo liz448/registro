@@ -1,15 +1,24 @@
 "use client"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { loginAction } from "@/actions/auth"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Lock, User, ArrowLeft, Eye, EyeOff } from "lucide-react"
+import {
+  Lock,
+  User,
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  LogIn,
+  Wifi,
+  MapPin,
+  Users,
+} from "lucide-react"
 import Link from "next/link"
 
 export default function LoginPage() {
-  const router = useRouter()
   const [dni, setDni] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
@@ -18,25 +27,25 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    
+
     try {
       const res = await loginAction(dni, password)
       if (res && res.success) {
-        toast.success("¡Bienvenido al Panel Administrativo!")
+        toast.success("¡Bienvenido al Sistema Institucional de la I.E.P. El Buen Maestro!")
         window.location.href = "/dashboard"
       } else {
-        toast.error(res?.message || "Error desconocido al iniciar sesión")
+        toast.error(res?.message || "Credenciales incorrectas. Verifique sus datos.")
         setLoading(false)
       }
-    } catch (error) {
-      toast.error("Ocurrió un error grave de conexión.")
+    } catch {
+      toast.error("Ocurrió un error de conexión. Intente nuevamente.")
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[#001000] flex flex-col items-center justify-center px-4 py-16 sm:p-8 relative overflow-hidden">
-      {/* Fondo decorativo: líneas diagonales en amarillo dorado (#F0E010) */}
+    <div className="min-h-[100dvh] bg-[#050B06] flex flex-col justify-between relative overflow-hidden">
+      {/* Fondo elegante negro profundo (#050B06) con líneas diagonales doradas sutiles */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none z-0"
         xmlns="http://www.w3.org/2000/svg"
@@ -45,9 +54,9 @@ export default function LoginPage() {
       >
         <defs>
           <pattern
-            id="diagonal-gold-lines"
-            width="64"
-            height="64"
+            id="login-gold-diagonals"
+            width="72"
+            height="72"
             patternUnits="userSpaceOnUse"
             patternTransform="rotate(-35)"
           >
@@ -55,160 +64,160 @@ export default function LoginPage() {
               x1="0"
               y1="0"
               x2="0"
-              y2="64"
-              stroke="#F0E010"
+              y2="72"
+              stroke="#D4AF37"
               strokeWidth="1"
-              strokeOpacity="0.08"
+              strokeOpacity="0.09"
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#diagonal-gold-lines)" />
+        <rect width="100%" height="100%" fill="url(#login-gold-diagonals)" />
 
-        {/* Líneas diagonales de acento institucional */}
-        <line
-          x1="-5%"
-          y1="22%"
-          x2="38%"
-          y2="-8%"
-          stroke="#F0E010"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
-        />
-        <line
-          x1="-5%"
-          y1="26%"
-          x2="42%"
-          y2="-8%"
-          stroke="#F0E010"
-          strokeWidth="1"
-          strokeOpacity="0.18"
-        />
-        <line
-          x1="62%"
-          y1="108%"
-          x2="105%"
-          y2="74%"
-          stroke="#F0E010"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
-        />
-        <line
-          x1="58%"
-          y1="108%"
-          x2="105%"
-          y2="70%"
-          stroke="#F0E010"
-          strokeWidth="1"
-          strokeOpacity="0.18"
-        />
-        <line
-          x1="72%"
-          y1="-5%"
-          x2="108%"
-          y2="32%"
-          stroke="#F0E010"
-          strokeWidth="1"
-          strokeOpacity="0.22"
-        />
+        {/* Trazos diagonales dorados y destello sutil */}
+        <line x1="-5%" y1="30%" x2="36%" y2="-6%" stroke="#FFD700" strokeWidth="2" strokeOpacity="0.4" />
+        <line x1="-5%" y1="34%" x2="40%" y2="-6%" stroke="#E87525" strokeWidth="1.2" strokeOpacity="0.35" />
+        <line x1="66%" y1="106%" x2="105%" y2="68%" stroke="#FFD700" strokeWidth="2" strokeOpacity="0.4" />
+        <line x1="62%" y1="106%" x2="105%" y2="64%" stroke="#E87525" strokeWidth="1.2" strokeOpacity="0.35" />
       </svg>
 
-      {/* Marca de agua del escudo institucional en el lateral izquierdo */}
-      <div
-        className="pointer-events-none select-none fixed left-[-14%] sm:left-[-8%] md:left-[-3%] lg:left-[2%] top-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] opacity-[0.09] flex items-center justify-center"
-        aria-hidden="true"
-      >
-        <img
-          src="/logo-transparent.png"
-          alt=""
-          className="w-full h-full object-contain"
-        />
+      {/* Enlace discreto para volver al portal de marcación */}
+      <div className="relative z-20 px-4 sm:px-8 pt-4 sm:pt-6 flex items-center justify-between">
+        <Link
+          href="/"
+          className="text-[#FFFFFF]/75 hover:text-[#FFD700] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <ArrowLeft size={17} /> Volver al Registro de Asistencia
+        </Link>
       </div>
 
-      {/* Enlace para volver al portal de registro */}
-      <Link
-        href="/"
-        className="absolute top-5 left-5 sm:top-8 sm:left-8 text-[#FFFFFF]/75 hover:text-[#F0E010] flex items-center gap-2 z-20 text-sm sm:text-base font-medium transition-colors"
-      >
-        <ArrowLeft size={18} /> Volver al Registro
-      </Link>
-
-      {/* Tarjeta central de inicio de sesión */}
-      <div className="bg-[#FFFFFF] px-6 py-8 sm:px-10 sm:py-10 md:px-12 md:py-11 rounded-3xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] max-w-[440px] w-full border-2 border-[#F0E010] z-10 animate-fade-in-up">
-        <div className="flex flex-col items-center text-center mb-7">
-          {/* Escudo oficial del colegio */}
-          <div className="w-24 h-24 sm:w-28 sm:h-28 mb-4 flex items-center justify-center">
-            <img
-              src="/logo-transparent.png"
-              alt="Escudo Oficial I.E.P. El Buen Maestro"
-              className="w-full h-full object-contain drop-shadow-sm"
-            />
-          </div>
-
-          {/* Nombre institucional */}
-          <div className="space-y-0.5">
-            <p className="text-sm sm:text-base font-bold tracking-[0.28em] text-[#001000] uppercase">
-              I.E.P.
-            </p>
-            <h1 className="text-2xl sm:text-[1.75rem] font-black tracking-tight text-[#001000] leading-tight">
-              EL BUEN MAESTRO
-            </h1>
-          </div>
-
-          {/* Detalle decorativo amarillo dorado */}
-          <div className="w-16 h-[3px] bg-[#F0E010] rounded-full mt-3.5 mb-3" />
-
-          <p className="text-[#001000]/70 text-sm font-medium">
-            Ingresa tus credenciales seguras
-          </p>
+      {/* Contenido Central */}
+      <div className="relative z-10 w-full max-w-[520px] mx-auto px-4 py-4 sm:py-6 flex flex-col items-center my-auto animate-fade-in-up">
+        {/* Escudo Oficial */}
+        <div className="w-20 h-20 sm:w-24 sm:h-24 mb-2.5 flex items-center justify-center">
+          <img
+            src="/logo-transparent.png"
+            alt="Escudo Oficial I.E.P. El Buen Maestro"
+            className="w-full h-full object-contain drop-shadow-[0_6px_18px_rgba(255,215,0,0.28)]"
+          />
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-5">
-          <div className="relative">
-            <User
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#001000]/50 pointer-events-none"
-              size={19}
-            />
-            <Input
-              placeholder="DNI o Usuario"
-              className="pl-12 h-13 sm:h-14 bg-[#FFFFFF] border-[#001000]/20 text-[#001000] placeholder:text-[#001000]/45 font-semibold rounded-xl focus-visible:border-[#F0E010] focus-visible:ring-[#F0E010]/50 transition-colors"
-              value={dni}
-              onChange={(e) => setDni(e.target.value)}
-              required
-            />
+        {/* Nombre Institucional */}
+        <div className="text-center mb-3.5">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#FFFFFF] tracking-tight leading-tight">
+            I.E.P. El Buen Maestro
+          </h1>
+          <div className="flex items-center justify-center gap-3 mt-1.5">
+            <span className="h-px w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+            <p className="text-xs sm:text-sm italic text-[#FFFFFF]/80 font-medium">
+              &ldquo;Formando hoy, los líderes del mañana&rdquo;
+            </p>
+            <span className="h-px w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+          </div>
+        </div>
+
+        {/* Banner Píldora Institucional */}
+        <div className="w-full rounded-full bg-gradient-to-r from-[#071A0B] via-[#050B06] to-[#071A0B] border border-[#D4AF37] px-4 sm:px-6 py-2.5 mb-5 shadow-[0_10px_28px_-10px_rgba(255,215,0,0.22)] flex items-center justify-center gap-3">
+          <GraduationCap size={24} className="text-[#FFD700] shrink-0" />
+          <div className="text-center sm:text-left">
+            <p className="text-xs sm:text-sm font-black text-[#FFFFFF] leading-tight">
+              Sistema Institucional de Gestión Educativa
+            </p>
+            <p className="text-[10px] sm:text-xs italic text-[#FFFFFF]/70">
+              Control Académico, Asistencia y Gestión Educativa.
+            </p>
+          </div>
+        </div>
+
+        {/* Tarjeta Central Blanca con Borde Dorado */}
+        <div className="w-full bg-[#FFFFFF] rounded-3xl border-2 border-[#D4AF37] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] px-5 py-6 sm:px-9 sm:py-8">
+          {/* Estado e Identificación de Sede */}
+          <div className="flex items-center justify-center gap-3 mb-4 pb-3 border-b border-[#050B06]/10 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071A0B]/10 text-[#071A0B] border border-[#071A0B]/20">
+              <Wifi size={12} className="text-[#071A0B]" /> En Línea
+            </span>
+            <span className="h-4 w-px bg-[#D4AF37]/60" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD700]/15 text-[#050B06] border border-[#D4AF37]/60">
+              <MapPin size={12} className="text-[#E87525]" /> Sede Institucional
+            </span>
           </div>
 
-          <div className="relative">
-            <Lock
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#001000]/50 pointer-events-none"
-              size={19}
-            />
-            <Input
-              type={showPassword ? "text" : "password"}
-              placeholder="Contraseña"
-              className="pl-12 pr-12 h-13 sm:h-14 bg-[#FFFFFF] border-[#001000]/20 text-[#001000] placeholder:text-[#001000]/45 font-semibold rounded-xl focus-visible:border-[#F0E010] focus-visible:ring-[#F0E010]/50 transition-colors"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#001000]/50 hover:text-[#001000] focus:outline-none transition-colors cursor-pointer"
+          <div className="text-center mb-6">
+            <div className="flex items-center justify-center gap-2.5">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+              <div className="flex items-center gap-2">
+                <Users size={20} className="text-[#050B06]" />
+                <h2 className="text-lg sm:text-xl font-black text-[#050B06] tracking-tight">
+                  Acceso al Sistema
+                </h2>
+              </div>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+            </div>
+            <p className="text-xs sm:text-sm italic text-[#050B06]/65 font-medium mt-1">
+              Ingresa tus credenciales seguras
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="relative flex items-center">
+              <div className="absolute left-2.5 w-8 h-8 rounded-full bg-[#050B06] border border-[#FFD700] flex items-center justify-center text-[#FFD700] pointer-events-none">
+                <User size={15} />
+              </div>
+              <Input
+                placeholder="DNI o Usuario"
+                className="pl-13 h-12 sm:h-13 bg-[#FFFFFF] border-[#D4AF37]/80 text-[#050B06] placeholder:text-[#050B06]/45 font-semibold rounded-full focus-visible:border-[#FFD700] focus-visible:ring-[#FFD700]/40"
+                value={dni}
+                onChange={(e) => setDni(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="relative flex items-center">
+              <div className="absolute left-2.5 w-8 h-8 rounded-full bg-[#050B06] border border-[#FFD700] flex items-center justify-center text-[#FFD700] pointer-events-none">
+                <Lock size={15} />
+              </div>
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Contraseña"
+                className="pl-13 pr-12 h-12 sm:h-13 bg-[#FFFFFF] border-[#D4AF37]/80 text-[#050B06] placeholder:text-[#050B06]/45 font-semibold rounded-full focus-visible:border-[#FFD700] focus-visible:ring-[#FFD700]/40"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                className="absolute right-4 text-[#050B06]/55 hover:text-[#050B06] focus:outline-none transition-colors cursor-pointer"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 sm:h-13 text-sm sm:text-base font-black bg-[#050B06] hover:bg-[#071A0B] text-[#FFFFFF] border-2 border-[#FFD700] rounded-full shadow-[0_10px_24px_-8px_rgba(5,11,6,0.55)] transition-all hover:-translate-y-0.5 cursor-pointer mt-2 flex items-center justify-center gap-2"
             >
-              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-            </button>
-          </div>
-
-          <Button
-            type="submit"
-            disabled={loading}
-            className="w-full h-13 sm:h-14 text-base sm:text-lg font-bold bg-[#001000] hover:bg-[#001000]/90 text-[#FFFFFF] border-2 border-[#F0E010] rounded-xl shadow-[0_10px_24px_-8px_rgba(0,16,0,0.45)] transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer mt-2"
-          >
-            {loading ? "Verificando identidad..." : "Iniciar Sesión"}
-          </Button>
-        </form>
+              <LogIn size={18} className="text-[#FFD700]" />
+              {loading ? "Verificando identidad..." : "Iniciar Sesión"}
+            </Button>
+          </form>
+        </div>
       </div>
+
+      {/* Pie de Página Institucional */}
+      <footer className="relative z-10 w-full border-t border-[#D4AF37]/40 bg-[#050B06]/90 py-3 px-4">
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2.5 text-[11px] sm:text-xs text-[#FFFFFF]/75 font-medium">
+          <img
+            src="/logo-transparent.png"
+            alt=""
+            className="w-5 h-5 object-contain"
+          />
+          <span>
+            <strong className="text-[#FFFFFF]">I.E.P. El Buen Maestro</strong> | Sistema Institucional &copy; {new Date().getFullYear()}
+          </span>
+        </div>
+      </footer>
     </div>
   )
 }

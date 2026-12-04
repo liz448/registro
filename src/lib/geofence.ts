@@ -145,7 +145,7 @@ export function detectAndValidateCampus(
         allowed: false,
         detectedCampusName: null,
         distanceMeters: Math.round(dist),
-        error: `Fuera de rango: No se encuentra dentro del perímetro de "${target.name}" (a ${Math.round(dist)} m, radio permitido: ${target.radiusMeters} m).`,
+        error: "Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la I.E.P. El Buen Maestro.",
       }
     }
   }
@@ -183,7 +183,7 @@ export function detectAndValidateCampus(
   if (activeTargets.length === 0) {
     return {
       allowed: true,
-      detectedCampusName: targetCampusName || campuses[0]?.name || "Campus Villa",
+      detectedCampusName: targetCampusName || campuses[0]?.name || "Sede Principal",
       distanceMeters: 0,
     }
   }
@@ -239,7 +239,7 @@ export function detectAndValidateCampus(
     allowed: false,
     detectedCampusName: null,
     distanceMeters: Math.round(minAnyDist),
-    error: `Fuera de rango: No se encuentra dentro del perímetro de ninguna de las sedes con ubicación activa (${campusNames}). Sede más cercana: ${closestCampus.name} a ${Math.round(minAnyDist)} m (radio permitido: ${closestCampus.radiusMeters} m).`,
+    error: "Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la I.E.P. El Buen Maestro.",
   }
 }
 
@@ -292,7 +292,7 @@ export function validateHybridLocation(
   if (isKioskAuthorized) {
     return {
       allowed: true,
-      detectedCampusName: targetCampusName || "Campus Villa",
+      detectedCampusName: targetCampusName || "Sede Principal",
       distanceMeters: 0,
     }
   }
@@ -303,7 +303,7 @@ export function validateHybridLocation(
       detectedCampusName: null,
       distanceMeters: Infinity,
       error:
-        "Para marcar desde su celular o dispositivo personal debe encontrarse dentro de la universidad y permitir el acceso al GPS.",
+        "Para registrar su asistencia desde su dispositivo personal debe activar la ubicación GPS dentro de la sede institucional de la I.E.P. El Buen Maestro.",
     }
   }
 
@@ -337,7 +337,7 @@ export function validateHybridLocation(
 
   let matchedCampusName: string | null = null
   let minMatchDist = Infinity
-  let closestCampusName = targetCampusName || "Campus Villa"
+  let closestCampusName = targetCampusName || "Sede Principal"
   let minAnyDist = Infinity
 
   for (const pt of candidatePoints) {
@@ -369,6 +369,6 @@ export function validateHybridLocation(
     allowed: false,
     detectedCampusName: null,
     distanceMeters: Math.round(minAnyDist),
-    error: `Ubicación fuera de la universidad: Usted se encuentra a ${distFormatted} de ${closestCampusName}. Solo puede marcar asistencia cuando ya haya llegado al campus.`,
+    error: "Ubicación fuera de la sede institucional. Para registrar su asistencia, debe encontrarse dentro del área autorizada de la I.E.P. El Buen Maestro.",
   }
 }
