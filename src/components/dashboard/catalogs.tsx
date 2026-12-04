@@ -350,39 +350,39 @@ export function DashboardCatalogs({ campuses: initialCampuses, courses: initialC
   return (
     <div className="space-y-6">
       {/* HEADER CARD */}
-      <Card className="border-slate-200/60 shadow-sm rounded-3xl bg-white overflow-hidden">
-        <CardHeader className="p-6 md:p-8 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <Card className="border border-[#F0D010]/70 shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] rounded-2xl bg-[#FFFFFF] overflow-hidden">
+        <CardHeader className="p-6 md:p-7 bg-[#080A08] border-b-2 border-[#F0D010] flex flex-col md:flex-row md:items-center justify-between gap-6 text-[#FFFFFF]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#1967D2] text-xs font-bold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#F0D010]/50 text-[#F0D010] text-xs font-black uppercase tracking-wider mb-1">
               <Layers size={13} /> Catálogos Académicos & Sedes
             </div>
-            <CardTitle className="text-2xl md:text-3xl font-black text-slate-800">
+            <CardTitle className="text-2xl md:text-3xl font-black text-[#FFFFFF]">
               Gestión de Sedes y Cursos
             </CardTitle>
-            <CardDescription className="text-slate-500 font-medium text-sm">
-              Administra las sedes autorizadas (incluyendo Campus Aramburú) y el catálogo activo de cursos para el registro de asistencia.
+            <CardDescription className="text-[#FFFFFF]/70 font-medium text-xs sm:text-sm">
+              Administra las sedes autorizadas y el catálogo activo de cursos para los docentes de la I.E.P. El Buen Maestro.
             </CardDescription>
           </div>
 
           {/* Subtabs Selector Pill */}
-          <div className="flex bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 shadow-inner w-full md:w-auto">
+          <div className="flex bg-white/10 p-1.5 rounded-full border border-[#F0D010]/40 w-full md:w-auto">
             <button
               onClick={() => setActiveTab("sedes")}
-              className={`flex-1 md:flex-initial flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
+              className={`flex-1 md:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-black text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                 activeTab === "sedes"
-                  ? "bg-white text-[#1967D2] shadow-sm font-black"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-[#F0D010] text-[#080A08] shadow-sm"
+                  : "text-[#FFFFFF]/80 hover:text-[#FFFFFF]"
               }`}
             >
-              <Building2 size={18} />
+              <Building2 size={16} />
               Sedes ({initialCampuses.length})
             </button>
             <button
               onClick={() => setActiveTab("cursos")}
-              className={`flex-1 md:flex-initial flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
+              className={`flex-1 md:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-black text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                 activeTab === "cursos"
-                  ? "bg-white text-[#1967D2] shadow-sm font-black"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-[#F0D010] text-[#080A08] shadow-sm"
+                  : "text-[#FFFFFF]/80 hover:text-[#FFFFFF]"
               }`}
             >
               <GraduationCap size={18} />

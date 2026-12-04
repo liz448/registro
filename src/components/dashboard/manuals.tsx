@@ -96,15 +96,15 @@ export function DashboardManuals({ adminTier }: { adminTier: AdminTier }) {
 
   return (
     <div className="space-y-6 animate-fade-in-up">
-      <Card className="border-slate-200/60 shadow-sm rounded-3xl bg-white overflow-hidden">
-        <CardHeader className="border-b border-slate-100 py-6 px-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#1967D2] text-xs font-bold uppercase tracking-wider mb-2 w-fit">
+      <Card className="border border-[#F0D010]/70 shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] rounded-2xl bg-[#FFFFFF] overflow-hidden">
+        <CardHeader className="bg-[#080A08] border-b-2 border-[#F0D010] py-6 px-6 sm:px-8 text-[#FFFFFF]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#F0D010]/50 text-[#F0D010] text-xs font-black uppercase tracking-wider mb-2 w-fit">
             <BookOpen size={14} /> Documentación Oficial en PDF
           </div>
-          <CardTitle className="text-2xl font-black text-slate-800">
+          <CardTitle className="text-2xl font-black text-[#FFFFFF]">
             Centro de Manuales de Usuario y Guías por Nivel de Rol
           </CardTitle>
-          <CardDescription className="text-sm font-medium text-slate-500 mt-1">
+          <CardDescription className="text-xs sm:text-sm font-medium text-[#FFFFFF]/70 mt-1">
             Descarga o visualiza los manuales oficiales en PDF adaptados a tu nivel de permisos, así como la guía pública para compartir con el personal operativo.
           </CardDescription>
         </CardHeader>

@@ -13,18 +13,18 @@ import { getAnalyticsAction } from "@/actions/analytics"
 import type { AnalyticsData, AnalyticsRange } from "@/lib/analytics-types"
 
 const COLORS = {
-  aTiempo: "#10b981",
-  tardanza: "#f59e0b",
-  falta: "#f43f5e",
-  excepcion: "#8b5cf6",
-  salidas: "#94a3b8",
-  primary: "#1967D2",
-  overtime: "#8b5cf6",
+  aTiempo: "#080A08",
+  tardanza: "#F0D010",
+  falta: "#E65020",
+  excepcion: "#787870",
+  salidas: "#9A9A92",
+  primary: "#080A08",
+  overtime: "#E65020",
 }
 
 const ROLE_STYLES: Record<string, { label: string; className: string }> = {
-  DOCENTE: { label: "Docente", className: "bg-blue-50 text-blue-700 ring-blue-600/10" },
-  ADMINISTRATIVO: { label: "Administrativo", className: "bg-purple-50 text-purple-700 ring-purple-600/10" },
+  DOCENTE: { label: "Docente", className: "bg-[#080A08] text-[#F0D010] ring-[#F0D010]/40" },
+  ADMINISTRATIVO: { label: "Administrativo", className: "bg-[#F4F4F2] text-[#080A08] ring-[#E65020]/30" },
 }
 
 const trendConfig = {
@@ -92,18 +92,18 @@ function KpiCard({
 }) {
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/70 animate-fade-in-up opacity-0"
+      className="group relative overflow-hidden rounded-2xl border border-[#F0D010]/70 bg-[#FFFFFF] p-5 shadow-[0_6px_22px_-8px_rgba(8,10,8,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgba(8,10,8,0.16)] animate-fade-in-up opacity-0"
       style={{ animationDelay: `${delay}s` }}
     >
-      <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-10 blur-2xl transition-opacity group-hover:opacity-25" style={{ background: accent }} />
-      <div className="flex items-start justify-between">
-        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">{title}</p>
-        <div className="rounded-xl p-2.5" style={{ background: `${accent}14`, color: accent }}>
-          <Icon size={20} />
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-[11px] font-black uppercase tracking-[0.14em] text-[#080A08]/60">{title}</p>
+        <div className="w-10 h-10 rounded-full bg-[#080A08] border-2 border-[#F0D010] text-[#F0D010] flex items-center justify-center shrink-0 shadow-xs">
+          <Icon size={18} />
         </div>
       </div>
-      <p className="mt-3 text-4xl font-black tracking-tight text-slate-800 tabular-nums">{value}</p>
-      <div className="mt-3 min-h-[22px]">{children}</div>
+      <p className="mt-3 text-3xl sm:text-4xl font-black tracking-tight text-[#080A08] tabular-nums">{value}</p>
+      <div className="mt-2.5 min-h-[22px]">{children}</div>
+      <div className="pointer-events-none absolute bottom-0 right-0 h-1.5 w-16 rounded-tl-full" style={{ background: accent === "#E65020" ? "#E65020" : "#F0D010" }} />
     </div>
   )
 }
@@ -118,21 +118,21 @@ function Panel({ title, subtitle, icon: Icon, children, className = "", delay = 
 }) {
   return (
     <section
-      className={`rounded-2xl border border-slate-200/70 bg-white shadow-sm shadow-slate-200/50 animate-fade-in-up opacity-0 ${className}`}
+      className={`rounded-2xl border border-[#F0D010]/70 bg-[#FFFFFF] shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] overflow-hidden animate-fade-in-up opacity-0 ${className}`}
       style={{ animationDelay: `${delay}s` }}
     >
-      <header className="flex items-start gap-3 border-b border-slate-100 px-6 py-5">
+      <header className="flex items-start gap-3 bg-[#080A08] border-b-2 border-[#F0D010] px-5 py-3.5">
         {Icon && (
-          <div className="rounded-xl bg-slate-50 p-2 text-slate-500">
-            <Icon size={18} />
+          <div className="rounded-xl bg-white/5 border border-[#F0D010]/40 p-2 text-[#F0D010]">
+            <Icon size={17} />
           </div>
         )}
         <div>
-          <h3 className="text-base font-extrabold text-slate-800">{title}</h3>
-          {subtitle && <p className="text-xs font-medium text-slate-400 mt-0.5">{subtitle}</p>}
+          <h3 className="text-sm sm:text-base font-black text-[#FFFFFF] tracking-tight">{title}</h3>
+          {subtitle && <p className="text-[11px] font-medium text-[#FFFFFF]/65 mt-0.5">{subtitle}</p>}
         </div>
       </header>
-      <div className="p-6">{children}</div>
+      <div className="p-5 sm:p-6">{children}</div>
     </section>
   )
 }
@@ -229,7 +229,7 @@ export function DashboardAnalytics({ initialData, lockedCampus }: { initialData:
       wsLate["!cols"] = [{ wch: 14 }, { wch: 34 }, { wch: 18 }, { wch: 14 }, { wch: 12 }, { wch: 24 }]
       XLSX.utils.book_append_sheet(wb, wsLate, "4. Ranking Incidencias")
 
-      const fileName = `Informe_Metricas_Analitica_UCSUR_${range}dias.xlsx`
+      const fileName = `Informe_Metricas_ElBuenMaestro_${range}dias.xlsx`
       XLSX.writeFile(wb, fileName)
       toast.success("Informe analítico descargado en Excel.")
     } catch (e) {
@@ -246,17 +246,17 @@ export function DashboardAnalytics({ initialData, lockedCampus }: { initialData:
   return (
     <div className="space-y-6">
       {/* ---------- Cabecera y filtros ---------- */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1B3D] via-[#12306b] to-[#1967D2] p-8 text-white shadow-xl shadow-blue-900/20 animate-fade-in-up">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative overflow-hidden rounded-2xl bg-[#080A08] border-2 border-[#F0D010] p-6 sm:p-7 text-[#FFFFFF] shadow-[0_12px_32px_-10px_rgba(8,10,8,0.35)] animate-fade-in-up">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#F0D010]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-[#E65020]/15 blur-3xl" />
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-blue-200">Inteligencia de asistencia</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight">Métricas y Analítica</h2>
-            <p className="mt-2 flex items-center gap-2 text-sm font-medium text-blue-100/80">
-              <CalendarRange size={16} />
+            <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#F0D010]">Inteligencia de asistencia</p>
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-black tracking-tight text-[#FFFFFF]">Métricas y Analítica</h2>
+            <p className="mt-1.5 flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FFFFFF]/70">
+              <CalendarRange size={15} className="text-[#F0D010]" />
               {formatKey(data.range.fromKey)} — {formatKey(data.range.toKey)}
-              {isPending && <Loader2 size={16} className="animate-spin ml-1" />}
+              {isPending && <Loader2 size={15} className="animate-spin ml-1 text-[#F0D010]" />}
             </p>
           </div>
 
@@ -264,13 +264,13 @@ export function DashboardAnalytics({ initialData, lockedCampus }: { initialData:
             <button
               type="button"
               onClick={exportAnalyticsExcel}
-              className="flex items-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold shadow-md shadow-emerald-950/30 transition-all hover:scale-105 cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] px-4 py-2.5 text-xs sm:text-sm font-black shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
               title="Descargar informe ejecutivo en Excel"
             >
               <FileSpreadsheet size={16} /> Exportar Excel
             </button>
 
-            <div className="flex rounded-2xl bg-white/10 p-1 backdrop-blur-md ring-1 ring-white/15" role="group" aria-label="Rango de fechas">
+            <div className="flex rounded-full bg-white/5 p-1 border border-[#F0D010]/40" role="group" aria-label="Rango de fechas">
               {RANGES.map((r) => (
                 <button
                   key={r.value}
@@ -278,7 +278,7 @@ export function DashboardAnalytics({ initialData, lockedCampus }: { initialData:
                   type="button"
                   disabled={isPending}
                   onClick={() => reload(r.value, campusId)}
-                  className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${range === r.value ? "bg-white text-[#0B1B3D] shadow-lg" : "text-blue-100 hover:bg-white/10"}`}
+                  className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${range === r.value ? "bg-[#F0D010] text-[#080A08] shadow-sm font-black" : "text-[#FFFFFF]/80 hover:text-[#FFFFFF] hover:bg-white/10"}`}
                 >
                   {r.label}
                 </button>
@@ -286,25 +286,25 @@ export function DashboardAnalytics({ initialData, lockedCampus }: { initialData:
             </div>
 
             {lockedCampus ? (
-              <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/15 backdrop-blur-md">
-                <MapPin size={16} /> {lockedCampus}
+              <div className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs sm:text-sm font-bold border border-[#F0D010]/40">
+                <MapPin size={15} className="text-[#F0D010]" /> {lockedCampus}
               </div>
             ) : (
               <div className="relative">
-                <MapPin size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-200" />
+                <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#F0D010]" />
                 <select
                   id="analytics-campus-filter"
                   value={campusId}
                   disabled={isPending}
                   onChange={(e) => reload(range, e.target.value)}
-                  className="h-11 appearance-none rounded-2xl bg-white/10 pl-10 pr-10 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur-md outline-none focus:ring-2 focus:ring-white/40 [&>option]:text-slate-800"
+                  className="h-10 appearance-none rounded-full bg-white/10 pl-9 pr-9 text-xs sm:text-sm font-bold text-[#FFFFFF] border border-[#F0D010]/40 outline-none focus:ring-2 focus:ring-[#F0D010] [&>option]:text-[#080A08]"
                 >
                   <option value="">Todas las sedes</option>
                   {data.campuses.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
-                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-blue-200 text-xs">▼</span>
+                <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#F0D010] text-[10px]">▼</span>
               </div>
             )}
           </div>

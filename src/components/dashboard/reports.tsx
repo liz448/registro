@@ -643,7 +643,7 @@ export function DashboardReports({
       XLSX.utils.book_append_sheet(workbook, wsKpis, "6. Métricas de Control")
 
       const dateTag = `${startDate || "inicio"}_al_${endDate || "fin"}`
-      const fileName = `Reporte_UCSUR_Consolidado_Asistencia_${dateTag}.xlsx`
+      const fileName = `Reporte_ElBuenMaestro_Asistencia_${dateTag}.xlsx`
       XLSX.writeFile(workbook, fileName)
       toast.success("Libro Excel completo con 6 hojas generado con éxito.")
     } catch (e) {
@@ -692,7 +692,7 @@ export function DashboardReports({
       const link = document.createElement("a")
       const dateTag = `${startDate || "inicio"}_al_${endDate || "fin"}`
       link.setAttribute("href", url)
-      link.setAttribute("download", `UCSUR_Asistencia_${dateTag}.csv`)
+      link.setAttribute("download", `ElBuenMaestro_Asistencia_${dateTag}.csv`)
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -812,7 +812,7 @@ export function DashboardReports({
           doc.setFontSize(8)
           doc.setTextColor(148, 163, 184)
           doc.text(
-            `Página ${dataInfo.pageNumber} de ${pageCount} — Documento oficial emitido por el Sistema de Asistencia UCSUR el ${new Date().toLocaleString("es-PE")}`,
+            `Página ${dataInfo.pageNumber} de ${pageCount} — Documento oficial emitido por el Sistema de Asistencia I.E.P. El Buen Maestro el ${new Date().toLocaleString("es-PE")}`,
             14,
             202
           )
@@ -820,7 +820,7 @@ export function DashboardReports({
       })
 
       const dateTag = `${startDate || "inicio"}_al_${endDate || "fin"}`
-      const fileName = `Reporte_Oficial_Asistencia_UCSUR_${dateTag}.pdf`
+      const fileName = `Reporte_Oficial_Asistencia_ElBuenMaestro_${dateTag}.pdf`
       doc.save(fileName)
       toast.success("PDF oficial generado y descargado con éxito.")
     } catch (e) {
@@ -834,18 +834,20 @@ export function DashboardReports({
       {/* ================================================================= */}
       {/* BANNER PRINCIPAL DE CONTROL Y EXPORTACIÓN */}
       {/* ================================================================= */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1B3D] via-[#12306b] to-[#1967D2] p-8 text-white shadow-xl shadow-blue-900/20">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl bg-[#080A08] border-2 border-[#F0D010] p-6 sm:p-7 text-[#FFFFFF] shadow-[0_12px_32px_-10px_rgba(8,10,8,0.35)]">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F0D010]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#E65020]/15 blur-3xl" />
 
         <div className="relative flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-blue-200">
-              <DownloadCloud size={16} /> Centro de Control y Exportación de Datos
+            <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.24em] text-[#F0D010]">
+              <DownloadCloud size={15} /> Centro de Control y Exportación de Datos
             </div>
-            <h2 className="mt-2 text-3xl font-black tracking-tight">Métricas de Asistencia y Reportes Oficiales</h2>
-            <p className="mt-2 text-sm text-blue-100/80 max-w-2xl font-medium">
-              Supervisión de puntualidad, control de ausentismo por turno y exportación multipropósito en Excel multi-hoja, CSV universal y PDF corporativo.
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-black tracking-tight text-[#FFFFFF]">
+              Reportes Oficiales y Exportación
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#FFFFFF]/70 max-w-2xl font-medium">
+              Supervisión de puntualidad, control de ausentismo por turno y exportación multipropósito en Excel multi-hoja, CSV universal y PDF oficial institucional.
             </p>
           </div>
 
@@ -854,71 +856,74 @@ export function DashboardReports({
             <Button
               onClick={handleExportExcelFull}
               disabled={isPending || records.length === 0}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black h-11 px-5 rounded-2xl shadow-lg shadow-emerald-950/30 transition-transform hover:scale-105"
+              className="bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] font-black h-11 px-5 rounded-full shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
             >
-              <FileSpreadsheet className="mr-2" size={18} /> Excel Completo (.xlsx)
+              <FileSpreadsheet className="mr-2" size={17} /> Excel Completo (.xlsx)
             </Button>
             <Button
               onClick={handleExportCSV}
               disabled={isPending || records.length === 0}
-              className="bg-sky-600 hover:bg-sky-700 text-white font-black h-11 px-4 rounded-2xl shadow-lg shadow-sky-950/30 transition-transform hover:scale-105"
+              className="bg-[#FFFFFF] hover:bg-[#F4F4F2] text-[#080A08] border-2 border-[#F0D010] font-black h-11 px-4 rounded-full shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
             >
-              <FileCode className="mr-2" size={18} /> CSV (.csv)
+              <FileCode className="mr-2 text-[#080A08]" size={17} /> CSV (.csv)
             </Button>
             <Button
               onClick={handleExportPDF}
               disabled={isPending || records.length === 0}
-              className="bg-rose-600 hover:bg-rose-700 text-white font-black h-11 px-4 rounded-2xl shadow-lg shadow-rose-950/30 transition-transform hover:scale-105"
+              className="bg-[#E65020] hover:bg-[#E65020]/90 text-[#FFFFFF] border border-[#F0D010]/60 font-black h-11 px-4 rounded-full shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
             >
-              <FileText className="mr-2" size={18} /> PDF Oficial (.pdf)
+              <FileText className="mr-2" size={17} /> PDF Oficial (.pdf)
             </Button>
           </div>
         </div>
       </div>
 
       {/* ================================================================= */}
-      {/* FILTROS AVANZADOS */}
+      {/* FILTROS AVANZADOS (DISEÑO REFERENCIA INSTITUCIONAL) */}
       {/* ================================================================= */}
-      <Card className="rounded-3xl border border-slate-200/80 bg-white p-6 md:p-8 shadow-sm shadow-slate-200/50 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-blue-50 text-[#1967D2] rounded-xl">
-              <Filter size={20} />
+      <Card className="rounded-2xl border border-[#F0D010]/70 bg-[#FFFFFF] p-0 shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] overflow-hidden">
+        <div className="bg-[#080A08] px-5 sm:px-6 py-4 border-b-2 border-[#F0D010] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white/5 border border-[#F0D010]/50 text-[#F0D010] flex items-center justify-center shrink-0">
+              <Filter size={18} />
             </div>
             <div>
-              <h3 className="text-lg font-black text-slate-800">Filtros de Búsqueda y Rango Temporal</h3>
-              <p className="text-xs text-slate-400 font-medium">Ajusta los parámetros para enfocar el análisis y la exportación</p>
+              <h3 className="text-sm sm:text-base font-black text-[#FFFFFF]">
+                Filtros de Búsqueda y Rango Temporal
+              </h3>
+              <p className="text-[11px] italic text-[#FFFFFF]/65 font-medium">
+                Ajusta los parámetros para enfocar el análisis y la exportación
+              </p>
             </div>
           </div>
 
           {/* Atajos rápidos de fecha */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-bold text-slate-400 mr-1 hidden sm:inline">Rango rápido:</span>
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => setDatePreset("today")}
-              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="text-xs font-black px-3.5 py-1.5 rounded-full bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] transition-all cursor-pointer flex items-center gap-1.5"
             >
-              Hoy
+              <Calendar size={12} /> Hoy
             </button>
             <button
               type="button"
               onClick={() => setDatePreset("week")}
-              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#F0D010] text-[#FFFFFF] hover:text-[#080A08] border border-[#F0D010]/60 transition-all cursor-pointer"
             >
               Últimos 7 días
             </button>
             <button
               type="button"
               onClick={() => setDatePreset("month")}
-              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1967D2] transition-colors"
+              className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#F0D010] text-[#FFFFFF] hover:text-[#080A08] border border-[#F0D010]/60 transition-all cursor-pointer"
             >
               Últimos 30 días
             </button>
             <button
               type="button"
               onClick={() => setDatePreset("all")}
-              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#F0D010] text-[#FFFFFF] hover:text-[#080A08] border border-[#F0D010]/60 transition-all cursor-pointer"
             >
               Histórico Total
             </button>
@@ -926,42 +931,43 @@ export function DashboardReports({
         </div>
 
         {/* Inputs de Filtro (Grid Responsivo) */}
+        <div className="p-5 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Fecha Inicio */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Calendar size={13} className="text-[#1967D2]" /> Fecha Desde
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Calendar size={13} className="text-[#E65020]" /> Fecha Desde
             </label>
             <Input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50 border-slate-200 font-bold text-slate-700 text-sm"
+              className="h-11 rounded-xl bg-[#F4F4F2] border-[#080A08]/15 font-bold text-[#080A08] text-sm focus-visible:border-[#F0D010] focus-visible:ring-[#F0D010]/40"
             />
           </div>
 
           {/* Fecha Fin */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Calendar size={13} className="text-[#1967D2]" /> Fecha Hasta
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Calendar size={13} className="text-[#E65020]" /> Fecha Hasta
             </label>
             <Input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50 border-slate-200 font-bold text-slate-700 text-sm"
+              className="h-11 rounded-xl bg-[#F4F4F2] border-[#080A08]/15 font-bold text-[#080A08] text-sm focus-visible:border-[#F0D010] focus-visible:ring-[#F0D010]/40"
             />
           </div>
 
           {/* Sede */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Building2 size={13} className="text-[#1967D2]" /> Sede Universitaria
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Building2 size={13} className="text-[#080A08]" /> Sede Institucional
             </label>
             <select
               value={campusId}
               onChange={(e) => setCampusId(e.target.value)}
-              className="w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1967D2]"
+              className="w-full h-11 rounded-xl border border-[#080A08]/15 bg-[#F4F4F2] px-3 text-xs font-bold text-[#080A08] outline-none focus:ring-2 focus:ring-[#F0D010]"
             >
               <option value="">Todas las sedes</option>
               {campuses.map((c) => (
@@ -972,13 +978,13 @@ export function DashboardReports({
 
           {/* Rol */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Users size={13} className="text-[#1967D2]" /> Rol Operativo
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Users size={13} className="text-[#080A08]" /> Rol Operativo
             </label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as any)}
-              className="w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1967D2]"
+              className="w-full h-11 rounded-xl border border-[#080A08]/15 bg-[#F4F4F2] px-3 text-xs font-bold text-[#080A08] outline-none focus:ring-2 focus:ring-[#F0D010]"
             >
               <option value="ALL">Todos los roles</option>
               <option value="DOCENTE">Docentes</option>
@@ -988,13 +994,13 @@ export function DashboardReports({
 
           {/* Turno Base */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Sun size={13} className="text-amber-600" /> Turno Base
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Sun size={13} className="text-[#E65020]" /> Turno Base
             </label>
             <select
               value={shift}
               onChange={(e) => setShift(e.target.value as any)}
-              className="w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1967D2]"
+              className="w-full h-11 rounded-xl border border-[#080A08]/15 bg-[#F4F4F2] px-3 text-xs font-bold text-[#080A08] outline-none focus:ring-2 focus:ring-[#F0D010]"
             >
               <option value="ALL">Todos los turnos</option>
               <option value="MANANA">Turno Mañana</option>
@@ -1008,13 +1014,13 @@ export function DashboardReports({
 
           {/* Tipo de Registro */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Clock size={13} className="text-[#1967D2]" /> Tipo de Marcación
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Clock size={13} className="text-[#080A08]" /> Tipo de Marcación
             </label>
             <select
               value={type}
               onChange={(e) => setType(e.target.value as any)}
-              className="w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1967D2]"
+              className="w-full h-11 rounded-xl border border-[#080A08]/15 bg-[#F4F4F2] px-3 text-xs font-bold text-[#080A08] outline-none focus:ring-2 focus:ring-[#F0D010]"
             >
               <option value="ALL">Entradas y Salidas</option>
               <option value="ENTRADA">Solo Entradas (Ingreso)</option>
@@ -1024,13 +1030,13 @@ export function DashboardReports({
 
           {/* Estado de Puntualidad */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-[#1967D2]" /> Estado de Asistencia
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <CheckCircle2 size={13} className="text-[#080A08]" /> Estado de Asistencia
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as any)}
-              className="w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1967D2]"
+              className="w-full h-11 rounded-xl border border-[#080A08]/15 bg-[#F4F4F2] px-3 text-xs font-bold text-[#080A08] outline-none focus:ring-2 focus:ring-[#F0D010]"
             >
               <option value="ALL">Todos los estados</option>
               <option value="A_TIEMPO">A Tiempo</option>
@@ -1042,26 +1048,26 @@ export function DashboardReports({
 
           {/* Buscador de Nombre o DNI */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-              <Search size={13} className="text-[#1967D2]" /> Búsqueda por Nombre / DNI
+            <label className="text-[11px] font-black uppercase tracking-wider text-[#080A08]/75 mb-1.5 flex items-center gap-1.5">
+              <Search size={13} className="text-[#080A08]" /> Búsqueda por Nombre / DNI
             </label>
             <Input
-              placeholder="Ej: 72849102 o Jean..."
+              placeholder="Ej: 72849102 o Docente..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleApplyFilters()}
-              className="h-11 rounded-xl bg-slate-50 border-slate-200 text-sm font-semibold"
+              className="h-11 rounded-xl bg-[#F4F4F2] border-[#080A08]/15 text-sm font-semibold text-[#080A08] focus-visible:border-[#F0D010] focus-visible:ring-[#F0D010]/40"
             />
           </div>
         </div>
 
         {/* Barra de Acciones */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-          <div className="text-xs text-slate-500 font-bold flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#1967D2]" />
-            Registros encontrados: <span className="text-slate-800 font-black text-sm">{records.length}</span>
-            <span className="text-slate-300">•</span>
-            Colaboradores únicos: <span className="text-slate-800 font-black text-sm">{controlMetrics.uniqueStaff}</span>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#F4F4F2]">
+          <div className="text-xs text-[#080A08]/65 font-bold flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#F0D010] ring-2 ring-[#080A08]" />
+            Registros encontrados: <span className="text-[#080A08] font-black text-sm">{records.length}</span>
+            <span className="text-[#080A08]/25">•</span>
+            Colaboradores únicos: <span className="text-[#080A08] font-black text-sm">{controlMetrics.uniqueStaff}</span>
           </div>
 
           <div className="flex items-center gap-2.5 w-full sm:w-auto">
@@ -1070,7 +1076,7 @@ export function DashboardReports({
               variant="outline"
               onClick={handleResetFilters}
               disabled={isPending}
-              className="h-11 px-4 rounded-xl font-bold border-slate-200 text-slate-600 hover:bg-slate-100 flex-1 sm:flex-none"
+              className="h-11 px-4 rounded-full font-bold border-[#080A08]/20 text-[#080A08] hover:bg-[#F4F4F2] flex-1 sm:flex-none cursor-pointer"
             >
               <RefreshCw size={15} className={`mr-1.5 ${isPending ? "animate-spin" : ""}`} /> Restablecer
             </Button>
@@ -1078,12 +1084,13 @@ export function DashboardReports({
               type="button"
               onClick={handleApplyFilters}
               disabled={isPending}
-              className="h-11 px-6 rounded-xl font-black bg-[#1967D2] hover:bg-blue-800 text-white shadow-md shadow-blue-500/20 flex-1 sm:flex-none"
+              className="h-11 px-6 rounded-full font-black bg-[#080A08] hover:bg-[#080A08]/90 text-[#FFFFFF] border-2 border-[#F0D010] shadow-md flex-1 sm:flex-none cursor-pointer"
             >
-              {isPending ? <Loader2 size={16} className="animate-spin mr-1.5" /> : <Filter size={16} className="mr-1.5" />}
+              {isPending ? <Loader2 size={16} className="animate-spin mr-1.5 text-[#F0D010]" /> : <Filter size={16} className="mr-1.5 text-[#F0D010]" />}
               Aplicar Filtros
             </Button>
           </div>
+        </div>
         </div>
       </Card>
 

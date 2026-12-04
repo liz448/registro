@@ -6,47 +6,49 @@ export function DashboardChart({ data }: { data: any[] }) {
   const chartConfig = {
     total: {
       label: "Asistencias",
-      color: "#1967D2",
+      color: "#F0D010",
     },
   } satisfies ChartConfig
 
   return (
-    <ChartContainer config={chartConfig} className="h-[220px] w-full mt-2">
+    <ChartContainer config={chartConfig} className="h-[230px] w-full mt-1">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 15, right: 20, left: -10, bottom: 0 }}>
-          
-          {/* Cuadrícula completa: líneas horizontales y verticales para demarcar cada día */}
-          <CartesianGrid vertical={true} horizontal={true} strokeDasharray="4 4" opacity={0.5} stroke="#cbd5e1" />
-          
-          {/* Eje X (Días) */}
+        <LineChart data={data} margin={{ top: 18, right: 20, left: -12, bottom: 4 }}>
+          <CartesianGrid
+            vertical={true}
+            horizontal={true}
+            strokeDasharray="3 3"
+            opacity={0.7}
+            stroke="#E5E5DF"
+          />
+
           <XAxis
             dataKey="date"
-            tickLine={true}
-            tickMargin={12}
-            axisLine={true}
-            tick={{ fill: '#64748b', fontSize: 12, fontWeight: 600 }}
-            stroke="#cbd5e1"
-          />
-          
-          {/* Eje Y (Numeración / Cantidades) visible */}
-          <YAxis 
             tickLine={false}
-            axisLine={false}
-            tick={{ fill: '#64748b', fontSize: 12, fontWeight: 600 }}
+            tickMargin={12}
+            axisLine={{ stroke: "#D4D4CE" }}
+            tick={{ fill: "#080A08", fontSize: 12, fontWeight: 700 }}
+          />
+
+          <YAxis
+            allowDecimals={false}
+            tickLine={false}
+            axisLine={{ stroke: "#D4D4CE" }}
+            tick={{ fill: "#52524E", fontSize: 12, fontWeight: 700 }}
             tickMargin={10}
             width={40}
           />
-          
+
           <Tooltip content={<ChartTooltipContent />} />
-          
-          <Line 
-            type="monotone" 
-            dataKey="total" 
-            stroke="var(--color-total)" 
-            strokeWidth={4}
-            dot={{ fill: "var(--color-total)", strokeWidth: 0, r: 4 }}
-            activeDot={{ r: 7, fill: "#ffffff", stroke: "var(--color-total)", strokeWidth: 3 }}
-            animationDuration={1500}
+
+          <Line
+            type="monotone"
+            dataKey="total"
+            stroke="#F0D010"
+            strokeWidth={3.5}
+            dot={{ fill: "#F0D010", stroke: "#080A08", strokeWidth: 1.5, r: 5 }}
+            activeDot={{ r: 7, fill: "#E65020", stroke: "#F0D010", strokeWidth: 3 }}
+            animationDuration={1200}
           />
         </LineChart>
       </ResponsiveContainer>

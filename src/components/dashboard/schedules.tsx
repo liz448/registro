@@ -1629,84 +1629,89 @@ export function DashboardSchedules({ initialSchedules = [], technicians = [], ca
   return (
     <div className="space-y-8 animate-fade-in-up">
       {/* Header y Acciones */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight flex items-center gap-3">
-            <CalendarIcon className="text-[#1967D2]" size={30} />
-            Cronograma y Turnos de Técnicos
-          </h2>
-          <p className="text-slate-500 font-medium text-xs md:text-sm mt-1">
-            Programación mensual de sedes (rotaciones) y horarios de entrada (Mañana, Intermedio, Tarde).
-          </p>
-        </div>
+      <div className="relative overflow-hidden rounded-2xl bg-[#080A08] border-2 border-[#F0D010] p-6 sm:p-7 text-[#FFFFFF] shadow-[0_12px_32px_-10px_rgba(8,10,8,0.35)]">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F0D010]/15 blur-3xl" />
+        <div className="relative flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#F0D010] flex items-center gap-2">
+              <CalendarIcon size={15} /> Planificación de Turnos Institucional
+            </p>
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-black text-[#FFFFFF] tracking-tight">
+              Cronograma de Turnos
+            </h2>
+            <p className="text-[#FFFFFF]/70 font-medium text-xs sm:text-sm mt-1">
+              Programación mensual de sedes, rotaciones y horarios de entrada (Mañana, Intermedio y Tarde).
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            onClick={() => openCurrentMonthMatrix()}
-            className="h-10 px-3.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold rounded-xl shadow-xs flex items-center gap-2 text-xs md:text-sm transition-all hover:scale-[1.02]"
-          >
-            <CalendarDays size={16} />
-            Rol Mensual
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              onClick={() => openCurrentMonthMatrix()}
+              className="h-10 px-4 bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] font-black rounded-full shadow-sm flex items-center gap-2 text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer"
+            >
+              <CalendarDays size={16} />
+              Rol Mensual
+            </Button>
 
-          <Button
-            onClick={() => openSundayManager()}
-            className="h-10 px-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-xl shadow-xs flex items-center gap-2 text-xs md:text-sm transition-all hover:scale-[1.02]"
-          >
-            <Sun size={16} />
-            Turnos Domingo
-          </Button>
+            <Button
+              onClick={() => openSundayManager()}
+              className="h-10 px-4 bg-[#E65020] hover:bg-[#E65020]/90 text-[#FFFFFF] border border-[#F0D010]/50 font-black rounded-full shadow-sm flex items-center gap-2 text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer"
+            >
+              <Sun size={16} />
+              Turnos Domingo
+            </Button>
 
-          <Button
-            onClick={() => {
-              fetchOvertimeData()
-              setIsOvertimeModalOpen(true)
-            }}
-            className="h-10 px-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-xs flex items-center gap-2 text-xs md:text-sm transition-all hover:scale-[1.02]"
-          >
-            <Clock size={16} />
-            Horas Extras
-            {totalOvertimeHours > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-black">
-                {totalOvertimeHours}h
-              </span>
-            )}
-          </Button>
+            <Button
+              onClick={() => {
+                fetchOvertimeData()
+                setIsOvertimeModalOpen(true)
+              }}
+              className="h-10 px-4 bg-white/10 hover:bg-white/20 text-[#FFFFFF] border border-[#F0D010]/60 font-bold rounded-full shadow-sm flex items-center gap-2 text-xs sm:text-sm transition-all cursor-pointer"
+            >
+              <Clock size={16} className="text-[#F0D010]" />
+              Horas Extras
+              {totalOvertimeHours > 0 && (
+                <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#F0D010] text-[#080A08] text-[10px] font-black">
+                  {totalOvertimeHours}h
+                </span>
+              )}
+            </Button>
 
-          <Button
-            onClick={() => setIsBulkOpen(true)}
-            variant="outline"
-            className="h-10 px-3.5 border-slate-200 text-slate-700 hover:bg-slate-50 font-bold rounded-xl flex items-center gap-2 text-xs md:text-sm"
-          >
-            <FileSpreadsheet size={16} className="text-emerald-600" />
-            Importar Excel
-          </Button>
+            <Button
+              onClick={() => setIsBulkOpen(true)}
+              variant="outline"
+              className="h-10 px-4 bg-[#FFFFFF] hover:bg-[#F4F4F2] border-[#F0D010]/70 text-[#080A08] font-black rounded-full flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
+            >
+              <FileSpreadsheet size={16} className="text-[#080A08]" />
+              Importar Excel
+            </Button>
 
-          <Button
-            onClick={() => {
-              setFormSchedule({
-                userId: technicians[0]?.id || "",
-                date: new Date().toISOString().slice(0, 10),
-                campusId: campuses[0]?.id || "",
-                shift: Shift.MANANA,
-                expectedEntryTime: DEFAULT_SHIFT_TIMES.MANANA.entry,
-                earlyEntryToleranceMinutes: DEFAULT_SHIFT_TIMES.MANANA.early,
-                gracePeriodMinutes: DEFAULT_SHIFT_TIMES.MANANA.grace,
-                lateToleranceMinutes: DEFAULT_SHIFT_TIMES.MANANA.late,
-                notes: "",
-              })
-              setIsIndividualOpen(true)
-            }}
-            className="h-10 px-3.5 bg-[#1967D2] hover:bg-blue-800 text-white font-bold rounded-xl shadow-xs flex items-center gap-2 text-xs md:text-sm transition-all hover:scale-[1.02]"
-          >
-            <Plus size={16} />
-            Asignar Turno
-          </Button>
+            <Button
+              onClick={() => {
+                setFormSchedule({
+                  userId: technicians[0]?.id || "",
+                  date: new Date().toISOString().slice(0, 10),
+                  campusId: campuses[0]?.id || "",
+                  shift: Shift.MANANA,
+                  expectedEntryTime: DEFAULT_SHIFT_TIMES.MANANA.entry,
+                  earlyEntryToleranceMinutes: DEFAULT_SHIFT_TIMES.MANANA.early,
+                  gracePeriodMinutes: DEFAULT_SHIFT_TIMES.MANANA.grace,
+                  lateToleranceMinutes: DEFAULT_SHIFT_TIMES.MANANA.late,
+                  notes: "",
+                })
+                setIsIndividualOpen(true)
+              }}
+              className="h-10 px-4 bg-[#080A08] hover:bg-white/10 text-[#F0D010] border-2 border-[#F0D010] font-black rounded-full shadow-sm flex items-center gap-2 text-xs sm:text-sm transition-all cursor-pointer"
+            >
+              <Plus size={16} />
+              Asignar Turno
+            </Button>
+          </div>
         </div>
       </div>
 
       {/* Barra de Filtros */}
-      <Card className="rounded-[1.5rem] border-slate-200 shadow-sm bg-white p-6">
+      <Card className="rounded-2xl border border-[#F0D010]/70 shadow-[0_6px_22px_-8px_rgba(8,10,8,0.1)] bg-[#FFFFFF] p-5 sm:p-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
           <div>
             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1.5">

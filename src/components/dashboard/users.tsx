@@ -200,34 +200,34 @@ export function DashboardUsers({
   return (
     <>
       <div className="animate-fade-in-up">
-        <Card className="border-slate-200/60 shadow-sm rounded-2xl bg-white overflow-hidden">
-          <CardHeader className="border-b border-slate-100 flex flex-col gap-4 py-5 px-6">
+        <Card className="border border-[#F0D010]/70 shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] rounded-2xl bg-[#FFFFFF] overflow-hidden">
+          <CardHeader className="bg-[#080A08] border-b-2 border-[#F0D010] flex flex-col gap-4 py-5 px-6 text-[#FFFFFF]">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <CardTitle className="text-xl font-extrabold text-slate-800 flex items-center gap-2">
-                  <Users size={22} className="text-[#1967D2]" /> Personal Operativo
+                <CardTitle className="text-xl font-black text-[#FFFFFF] flex items-center gap-2.5">
+                  <Users size={22} className="text-[#F0D010]" /> Personal Operativo
                 </CardTitle>
-                <CardDescription className="text-sm font-medium mt-1">
+                <CardDescription className="text-xs sm:text-sm font-medium mt-1 text-[#FFFFFF]/70">
                   Busca, registra, edita o da de baja a docentes y personal administrativo (secretarías, oficinas, etc.).
                 </CardDescription>
               </div>
-              <div className="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+              <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
                 <div className="relative w-full md:w-72">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#080A08]/45" size={18} />
                   <Input
                     placeholder="Buscar por DNI o Nombre..."
-                    className="pl-12 h-12 bg-slate-50 border-slate-200 rounded-xl w-full font-medium focus-visible:ring-[#1967D2]"
+                    className="pl-12 h-11 bg-[#FFFFFF] border-[#F0D010]/50 text-[#080A08] rounded-full w-full font-semibold focus-visible:ring-[#F0D010]"
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
                   />
                 </div>
-                <Button onClick={() => setAddingMethod(true)} className="h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold px-6 shadow-md shadow-emerald-600/20">
-                  <UserPlus className="mr-2" size={20} /> Añadir Usuario
+                <Button onClick={() => setAddingMethod(true)} className="h-11 bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] rounded-full font-black px-6 shadow-md cursor-pointer">
+                  <UserPlus className="mr-2" size={18} /> Añadir Usuario
                 </Button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               {[
                 { id: "TODOS", label: "Todos" },
                 { id: "DOCENTE", label: "Docentes" },
@@ -236,9 +236,9 @@ export function DashboardUsers({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${activeTab === tab.id
-                      ? 'bg-[#1967D2] text-white shadow-md shadow-blue-500/20 scale-105'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  className={`px-5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${activeTab === tab.id
+                      ? 'bg-[#F0D010] text-[#080A08] shadow-sm'
+                      : 'bg-white/10 text-[#FFFFFF]/80 border border-[#F0D010]/35 hover:bg-white/20'
                     }`}
                 >
                   {tab.label}

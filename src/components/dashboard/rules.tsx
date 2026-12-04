@@ -943,7 +943,7 @@ export function DashboardRules({
             <Button
               type="submit"
               disabled={isPending}
-              className="flex-1 h-12 rounded-xl bg-[#1967D2] hover:bg-blue-800 text-white font-extrabold shadow-lg shadow-blue-500/20"
+              className="flex-1 h-12 rounded-full bg-[#080A08] hover:bg-[#080A08]/90 text-[#FFFFFF] border-2 border-[#F0D010] font-extrabold shadow-md cursor-pointer"
             >
               {isPending ? <Loader2 size={18} className="animate-spin mr-2" /> : null}
               {editingRule ? "Guardar Cambios" : "Crear Regla"}
@@ -958,35 +958,38 @@ export function DashboardRules({
     <>
       <div className="space-y-8 animate-fade-in-up pb-12">
         {/* Header Banner */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1B3D] via-[#12306b] to-[#1967D2] p-8 text-white shadow-xl shadow-blue-900/20">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative overflow-hidden rounded-2xl bg-[#080A08] border-2 border-[#F0D010] p-6 sm:p-7 text-[#FFFFFF] shadow-[0_12px_32px_-10px_rgba(8,10,8,0.35)]">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F0D010]/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-[#E65020]/15 blur-3xl" />
+          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-blue-200">
-                <Clock size={16} /> Motor de Grupos de Turnos y Tolerancias
+              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.24em] text-[#F0D010]">
+                <Clock size={15} /> Motor de Grupos de Turnos y Tolerancias
               </div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">Turnos y Reglas de Tolerancia</h2>
-              <p className="mt-2 text-sm text-blue-100/80 max-w-2xl font-medium">
-                Visualiza y gestiona claramente qué reglas pertenecen al turno Mañana, Intermedio o Tarde, y consulta exactamente a qué técnicos afecta cada horario configurado.
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-black tracking-tight text-[#FFFFFF]">
+                Horarios y Reglas de Tolerancia
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm text-[#FFFFFF]/70 max-w-2xl font-medium">
+                Configura manualmente las horas de ingreso, márgenes de tolerancia y turnos (Mañana, Intermedio y Tarde) para el personal docente y administrativo.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {rules.length === 0 && (
                 <Button
                   onClick={handleSeedDefault}
                   disabled={isPending}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-12 px-6 rounded-2xl shadow-lg shadow-emerald-900/30 transition-transform hover:scale-105"
+                  className="bg-[#FFFFFF] hover:bg-[#F4F4F2] text-[#080A08] border border-[#F0D010] font-black h-11 px-5 rounded-full shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Sparkles className="mr-2" size={18} /> Inicializar Regla Predeterminada
+                  <Sparkles className="mr-2 text-[#E65020]" size={17} /> Inicializar Regla Predeterminada
                 </Button>
               )}
               <Button
                 onClick={() => openCreateModal()}
                 disabled={isPending}
-                className="bg-white hover:bg-blue-50 text-[#0B1B3D] font-extrabold h-12 px-6 rounded-2xl shadow-lg shadow-black/10 transition-transform hover:scale-105"
+                className="bg-[#F0D010] hover:bg-[#F0D010]/90 text-[#080A08] font-black h-11 px-6 rounded-full shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
               >
-                <Plus className="mr-2" size={20} /> Nueva Regla
+                <Plus className="mr-2" size={19} /> Nueva Regla
               </Button>
             </div>
           </div>
@@ -1172,7 +1175,7 @@ export function DashboardRules({
                 <Button
                   onClick={() => openCreateModal(activeShiftFilter !== "TODOS" ? (activeShiftFilter as Shift) : undefined)}
                   disabled={isPending}
-                  className="mt-6 bg-[#1967D2] hover:bg-blue-700 text-white font-bold px-8 h-12 rounded-xl"
+                  className="mt-6 bg-[#080A08] hover:bg-[#080A08]/90 text-[#FFFFFF] border-2 border-[#F0D010] font-black px-8 h-12 rounded-full cursor-pointer"
                 >
                   <Plus className="mr-2" size={18} /> Crear Regla para este Turno
                 </Button>
@@ -1290,7 +1293,7 @@ export function DashboardRules({
                                 title={`${d.full}: ${isActive ? "Regla activa este día" : "No aplica"}`}
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] transition-all ${
                                   isActive
-                                    ? "bg-[#1967D2] text-white font-black shadow-xs ring-1 ring-[#1967D2]"
+                                    ? "bg-[#080A08] text-[#F0D010] font-black shadow-xs ring-1 ring-[#F0D010]"
                                     : "bg-slate-200/60 text-slate-400 opacity-40 font-bold"
                                 }`}
                               >

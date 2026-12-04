@@ -359,25 +359,25 @@ export function DashboardAdmins({
           </Card>
         )}
 
-        <Card className="border-slate-200/60 shadow-sm rounded-3xl bg-white overflow-hidden">
-          <CardHeader className="border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 py-6 px-8">
+        <Card className="border border-[#F0D010]/70 shadow-[0_8px_24px_-8px_rgba(8,10,8,0.1)] rounded-2xl bg-[#FFFFFF] overflow-hidden">
+          <CardHeader className="bg-[#080A08] border-b-2 border-[#F0D010] flex flex-col md:flex-row md:items-center justify-between gap-4 py-6 px-6 sm:px-8 text-[#FFFFFF]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#F0D010]/50 text-[#F0D010] text-xs font-black uppercase tracking-wider mb-2">
                 <Shield size={13} /> Jerarquía de Roles & Alcance por Sede
               </div>
-              <CardTitle className="text-2xl font-black text-slate-800 flex items-center gap-2">
+              <CardTitle className="text-2xl font-black text-[#FFFFFF] flex items-center gap-2">
                 Control de Acceso y Permisos Granulares
               </CardTitle>
-              <CardDescription className="text-sm font-medium mt-1 text-slate-500">
-                Configura qué sede visualiza cada administrador de forma independiente a su sede base operativa (Técnico, Docente o Paciente).
+              <CardDescription className="text-xs sm:text-sm font-medium mt-1 text-[#FFFFFF]/70">
+                Configura qué sede visualiza cada administrador de forma independiente a su sede base operativa (Docente o Administrativo).
               </CardDescription>
             </div>
             <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
               <div className="relative w-full md:w-72">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#080A08]/45" size={18} />
                 <Input
                   placeholder="Buscar administrador..."
-                  className="pl-12 h-12 bg-slate-50 border-slate-200 rounded-xl w-full font-medium focus-visible:ring-indigo-600"
+                  className="pl-12 h-11 bg-[#FFFFFF] border-[#F0D010]/50 text-[#080A08] rounded-full w-full font-semibold focus-visible:ring-[#F0D010]"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
